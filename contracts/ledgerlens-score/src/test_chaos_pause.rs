@@ -37,20 +37,7 @@ const OPS_PER_SEQ: u32 = 20;
 
 // ── Deterministic PRNG ────────────────────────────────────────────────────────
 
-struct Xorshift64(u64);
-impl Xorshift64 {
-    fn next(&mut self) -> u64 {
-        let mut x = self.0;
-        x ^= x << 13;
-        x ^= x >> 7;
-        x ^= x << 17;
-        self.0 = x;
-        x
-    }
-    fn range(&mut self, lo: u64, hi: u64) -> u64 {
-        lo + self.next() % (hi - lo + 1)
-    }
-}
+use ledgerlens_test_support::gen::Xorshift64;
 
 // ── Pair / wallet pool ────────────────────────────────────────────────────────
 

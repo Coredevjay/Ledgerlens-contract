@@ -1,0 +1,6 @@
+{
+  "_note": "Expected divergence between ledgerlens-score and the SEP reference provider. Keep in sync with docs/standards/ledgerlens-alignment.md. An entry whose vector no longer diverges is reported as stale.",
+  "documented": {
+    "CORE-017": "`risk` root capability is a SHOULD; ledgerlens-score does not advertise it (alignment doc section 4)."
+  }
+}

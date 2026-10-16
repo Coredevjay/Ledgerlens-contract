@@ -1,0 +1,24 @@
+name: Client error tests
+
+# Issue #1398: error-decoding tests for the generated clients are derived from errors.rs.
+
+on:
+  pull_request:
+    paths:
+      - "contracts/ledgerlens-score/src/errors.rs"
+      - "tools/client-error-tests/**"
+  push:
+    branches: [main]
+    paths:
+      - "contracts/ledgerlens-score/src/errors.rs"
+      - "tools/client-error-tests/**"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/client-error-tests/generate.py --check

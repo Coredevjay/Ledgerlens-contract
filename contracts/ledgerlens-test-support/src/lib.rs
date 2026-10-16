@@ -1,3 +1,5 @@
+pub mod gen;
+
 use soroban_sdk::{
     testutils::{Address as _, Ledger as _},
     Address, Env,

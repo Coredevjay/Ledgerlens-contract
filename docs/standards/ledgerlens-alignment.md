@@ -282,3 +282,16 @@ The vector file is the normative artefact; the harness is one translation of it.
 `tests/conformance/tests/ledgerlens_score.rs` asserts the exact deviation set, so
 a change in the shipped contract's behaviour shows up as a failing test rather
 than as a silently stale document.
+
+## Continuous divergence report (#1401)
+
+`.github/workflows/divergence-report.yml` runs daily. `tests/conformance/tests/divergence.rs`
+drives the same conformance vectors through `ledgerlens-score` and the reference provider
+(in-process, test `Env` only) and `tools/divergence/diff.py` writes a versioned
+`divergence-<version>.{json,md}` report (uploaded as the `divergence-report` artifact and the
+job summary). Divergence listed in `tools/divergence/documented_divergences.json` (currently
+`CORE-017`, section 4) is *expected* and never alerts; any other divergence that was not in the
+previous run opens a tracking issue. Entries that stop diverging are reported as stale — update
+the list together with this document. The job only accepts target labels `test`/`staging`
+(`diff.py` exits 2 otherwise) and has no network or deployment access, so it cannot touch a
+production-labelled instance. A seeded divergence is covered by `tools/divergence/test_diff.py`.

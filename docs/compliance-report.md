@@ -111,3 +111,21 @@ UPDATE_GOLDEN=1 python3 -m unittest discover -s tools/compliance-report -p 'test
 
 The recorded corpus is `tools/compliance-report/testdata/corpus.jsonl`; the
 golden outputs are in `testdata/golden/`.
+
+## Synthetic corpus checks
+
+`tools/compliance-report/synth_corpus.py` regenerates a large corpus
+deterministically from an integer seed (`python3 synth_corpus.py <seed> [n_events]`).
+`test_synthetic.py` runs, for seeds 1–8 (5,000 events each by default; 20,000 in
+the nightly workflow `compliance-report-nightly.yml`):
+
+* **Determinism**: the CLI runs in fresh interpreters with different
+  `PYTHONHASHSEED` values and on a reversed corpus; `report.json` and
+  `report.html` must be byte-identical.
+* **Redaction**: no `GWALLET` identifier or `wallet`/`score` field reaches the
+  output; suppressed buckets carry no count; no visible non-empty bucket has
+  fewer than k scores; a single suppressed bucket never occurs; totals below k
+  are withheld.
+
+Failures of the nightly run are reviewed as part of this document's
+maintenance (add a row to the privacy review table when a policy change results).

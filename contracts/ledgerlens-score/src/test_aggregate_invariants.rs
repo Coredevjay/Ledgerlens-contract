@@ -25,27 +25,7 @@ const START_TS: u64 = 1_700_000_000;
 
 // ── Deterministic PRNG ────────────────────────────────────────────────────────
 
-struct Xorshift64(u64);
-impl Xorshift64 {
-    fn next(&mut self) -> u64 {
-        let mut x = self.0;
-        x ^= x << 13;
-        x ^= x >> 7;
-        x ^= x << 17;
-        self.0 = x;
-        x
-    }
-    /// Returns a value in [lo, hi] inclusive.
-    fn range(&mut self, lo: u64, hi: u64) -> u64 {
-        lo + self.next() % (hi - lo + 1)
-    }
-    fn score(&mut self) -> u32 {
-        self.range(0, 100) as u32
-    }
-    fn weight(&mut self) -> u32 {
-        self.range(1, 10) as u32
-    }
-}
+use ledgerlens_test_support::gen::Xorshift64;
 
 // ── Test environment ──────────────────────────────────────────────────────────
 

@@ -287,20 +287,7 @@ fn verify_deletion_witness(env: &Env, root: &[u8; 32], witness: &DeletionWitness
 //    test_aggregate_invariants.rs -- no external proptest dependency is
 //    wired into this no_std crate's test environment) ──────────────────────
 
-struct Xorshift64(u64);
-impl Xorshift64 {
-    fn next(&mut self) -> u64 {
-        let mut x = self.0;
-        x ^= x << 13;
-        x ^= x >> 7;
-        x ^= x << 17;
-        self.0 = x;
-        x
-    }
-    fn range(&mut self, lo: u32, hi: u32) -> u32 {
-        lo + (self.next() % (hi - lo + 1) as u64) as u32
-    }
-}
+use ledgerlens_test_support::gen::Xorshift64;
 
 // ── Example-based sanity tests ───────────────────────────────────────────────
 
@@ -427,11 +414,11 @@ fn test_deletion_witness_soundness_fuzz() {
             (0..KEY_POOL_SIZE).map(|i| synthetic_key(&env, case * 1000 + i)).collect();
 
         for _ in 0..OPS_PER_CASE {
-            let target = rng.range(0, KEY_POOL_SIZE - 1) as usize;
+            let target = rng.range_u32(0, KEY_POOL_SIZE - 1) as usize;
             let key = keys[target];
             // Bias roughly 50/50 between insert and delete so both present
             // and deleted (and repeated-op) states get exercised.
-            if rng.range(0, 1) == 0 {
+            if rng.range_u32(0, 1) == 0 {
                 acc.insert(key);
             } else {
                 acc.delete(&key);

@@ -1,0 +1,23 @@
+name: Compliance report nightly
+
+# Issue #1402: determinism and redaction checks over a large synthetic corpus,
+# regenerable from the seeds below (see docs/compliance-report.md).
+
+on:
+  schedule:
+    - cron: "43 3 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "tools/compliance-report/**"
+
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: COMPLIANCE_SEEDS="1,2,3,4,5,6,7,8" COMPLIANCE_EVENTS=20000 python3 -m unittest tools/compliance-report/test_synthetic.py -v
